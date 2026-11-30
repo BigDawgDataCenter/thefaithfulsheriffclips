@@ -117,7 +117,7 @@
     const list = clips.filter(c => filter === 'all' || c.game === filter).slice(0, 12);
     const html = list.map(poster).join('');
     $('#posters').innerHTML = html;
-    if (!html && C.clipsChannelId) {
+    if (!html && C.clipsChannelId && C.uploadsFallback) {
       // Nothing in the feed yet: show the clips channel's uploads playlist instead.
       $('#posters').innerHTML = '<div class="yt-list"><iframe title="Latest clips" loading="lazy" allowfullscreen src="https://www.youtube-nocookie.com/embed/videoseries?list=UU' + C.clipsChannelId.slice(2) + '"></iframe></div>';
     }
