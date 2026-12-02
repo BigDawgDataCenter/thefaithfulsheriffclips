@@ -1,0 +1,102 @@
+# Refresh the Wanted Board (clips.json) from the clips channel's own public feed.
+#
+# Why here and not on Walley: the README said the clipper on Walley appends to clips.json after each upload,
+# but no clipper code ever did, and Walley has no write access to this repo (and should not need any). The
+# channel's public RSS feed already lists every public upload, so this job reads it and keeps the board current
+# with this repo's own built-in token. It works with Walley switched off.
+#
+# Every run: add each public upload in the feed that the board does not have yet (id, title, publish time), then
+# drop any board entry YouTube no longer shows publicly (taken down, set private or deleted). Entries added by
+# hand keep their fields. Commits only when something changed. Newest 50 kept.
+#
+# Limits: the feed lists the newest 15 uploads; GitHub starts scheduled jobs late when it is busy, so a new Short
+# can take an hour or more to appear. "game" is left empty for new entries: the feed does not say which game.
+name: Refresh the Wanted Board
+
+on:
+  schedule:
+    - cron: '20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wanted-board
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the channel feed and update clips.json
+        run: |
+          python3 - <<'EOF'
+          import json, re, datetime, urllib.request, urllib.error
+          import xml.etree.ElementTree as ET
+
+          cfg = open('assets/config.js', encoding='utf-8').read()
+          m = re.search(r"clipsChannelId:\s*'(UC[\w-]{22})'", cfg)
+          if not m:
+              raise SystemExit('No clipsChannelId in assets/config.js; nothing to read')
+          channel = m.group(1)
+
+          def get(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'wanted-board-refresh'})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.read()
+
+          ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
+          feed = ET.fromstring(get(f'https://www.youtube.com/feeds/videos.xml?channel_id={channel}'))
+          found = []
+          for e in feed.findall('a:entry', ns):
+              vid, title = e.findtext('yt:videoId', '', ns), (e.findtext('a:title', '', ns) or '').strip()
+              when = e.findtext('a:published', '', ns)
+              if re.fullmatch(r'[\w-]{11}', vid) and title:
+                  t = datetime.datetime.fromisoformat(when).astimezone(datetime.timezone.utc)
+                  found.append({'id': vid, 'title': title, 'game': '', 'date': t.strftime('%Y-%m-%dT%H:%M:%SZ')})
+
+          try:
+              board = json.load(open('clips.json', encoding='utf-8'))
+          except (OSError, ValueError):
+              board = {}
+          clips = [c for c in board.get('clips', []) if isinstance(c, dict) and c.get('id')]
+          have = {c['id'] for c in clips}
+          added = [c for c in found if c['id'] not in have]
+          clips += added
+
+          def public(vid):
+              """False only when YouTube says the video is not publicly viewable; unsure keeps it."""
+              try:
+                  get(f'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={vid}')
+                  return True
+              except urllib.error.HTTPError as err:
+                  return err.code not in (401, 403, 404)
+              except Exception:
+                  return True
+
+          in_feed = {c['id'] for c in found}
+          gone = [c['id'] for c in clips if c['id'] not in in_feed and not public(c['id'])]
+          clips = [c for c in clips if c['id'] not in gone]
+          clips.sort(key=lambda c: str(c.get('date', '')), reverse=True)
+          clips = clips[:50]
+
+          if not added and not gone:
+              print('Board already current:', len(clips), 'clips')
+              raise SystemExit(0)
+          board = {'updated': datetime.date.today().isoformat(), 'clips': clips}
+          with open('clips.json', 'w', encoding='utf-8') as f:
+              f.write('{\n  "updated": ' + json.dumps(board['updated']) + ',\n  "clips": [\n')
+              f.write(',\n'.join('    ' + json.dumps(c, ensure_ascii=False) for c in clips))
+              f.write('\n  ]\n}\n')
+          print('Added', [c['id'] for c in added], 'removed', gone)
+          EOF
+      - name: Commit if the board changed
+        run: |
+          if git diff --quiet -- clips.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add clips.json
+          git commit -m 'Wanted Board: new public Shorts from the clips channel'
+          git push
