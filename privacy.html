@@ -48,7 +48,9 @@
   <p><b>Stored in your own browser only:</b> if you answer "Did you talk to God today?", your yes or not-yet for that day is remembered in your browser's local storage so the page doesn't ask twice. It is never sent to us or anyone else, and clearing your site data removes it.</p>
 
   <h2>The clip tool and YouTube</h2>
-  <p>The Faithful Sheriff Clips records The Faithful Sheriff's <b>public</b> Twitch stream while it is live and makes short clips for our own YouTube channel. Clips are picked automatically. A child-safety filter holds every clip, and a person approves each one before it is posted.</p>
+  <p>The Faithful Sheriff Clips records The Faithful Sheriff's <b>public</b> Twitch stream while it is live and makes short clips for our own YouTube channel. Clips are picked automatically. A child-safety filter checks every clip. Clips are then posted automatically on a schedule, without a person approving each one first. Our team looks over what was posted afterwards and removes anything that should not be up.</p>
+  <p><b>The exception is children.</b> If the filter picks up any sign of a child in a recording, including the streamer talking about his own family, nothing from that recording is posted automatically. It waits until a person approves it, or it is discarded as described below.</p>
+  <p>The filter is automated and works by listening for words, so it can miss things. If a clip is up that should not be, email <a href="mailto:thefaithfulsheriffclips@gmail.com">thefaithfulsheriffclips@gmail.com</a> and it comes down the same day.</p>
   <ul>
     <li>The tool uses <b>YouTube API Services</b>. It is used only by our team to publish to our own channel and is not offered to the public. By using it you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>, and Google's handling of data is covered by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
     <li>It asks Google for exactly one permission, upload only (<code>https://www.googleapis.com/auth/youtube.upload</code>). It uploads videos to our own signed-in channel, TheFaithfulSheriffClips, and keeps a record of what we posted: the title and links.</li>
@@ -60,17 +62,20 @@
   <p>While the stream is live, the tool watches it logged out and reads the channel's public chat anonymously, to spot busy moments. It never posts to Twitch. Chat usernames and messages are stored for a few minutes on our own computer only, and are deleted as soon as each 10-minute piece of the stream has been processed. Usernames never leave that computer, and we do not name viewers in clips.</p>
 
   <h2>What is sent to an AI service</h2>
-  <p>Speech from the stream is turned into text on our own computer. That text, plus a few short chat messages without usernames, is sent to Anthropic's Claude to help pick moments. It also gets the times of loud moments, the game name, how many clip requests chat made, and clip titles. No video, audio or viewer names are sent. If the child-safety filter sees any sign of a child, that piece of the stream and its chat are dropped and nothing is sent.</p>
+  <p>Speech from the stream is turned into text on our own computer. That text, plus a few short chat messages without usernames, is sent to Anthropic's Claude to help pick moments. It also gets the times of loud moments, the game name, how many clip requests chat made, and clip titles. No video, audio or viewer names are sent. If the child-safety filter finds that a child is heard, spoken to or in the room, that piece of the stream and its chat are dropped and nothing is sent.</p>
+
+  <h2>Family talk</h2>
+  <p>When the streamer talks about his own family, that moment can become a clip, and it is posted only after a person approves it. A recording where a child is heard, spoken to or in the room is still discarded.</p>
 
   <h2>How long we keep things</h2>
   <ul>
     <li><b>Stream recordings and chat logs:</b> deleted as soon as each 10-minute piece is processed.</li>
-    <li><b>Uncut clip originals, and clips nobody approved:</b> deleted after 3 days.</li>
+    <li><b>Uncut clip originals, and held clips nobody approved:</b> deleted after 3 days.</li>
     <li><b>Finished clips and working logs on our computer:</b> deleted after 30 days.</li>
     <li><b>Previews of clips waiting for approval:</b> kept in a private GitHub repository that only our reviewer can see.</li>
     <li><b>Kept:</b> the title and links of what we posted. Clips on YouTube stay up until we remove them there.</li>
   </ul>
-  <p>Our clips are family friendly. Moments with children's voices are left out, and we skip drama.</p>
+  <p>Our clips are family friendly. Moments where a child is heard, spoken to or in the room are left out, and we skip drama.</p>
 
   <h2>If you appear in a clip</h2>
   <p>Clips come from a public stream, so people who were on stream or in voice chat may appear in them. If you are in a clip and want it changed or removed, email us at <a href="mailto:thefaithfulsheriffclips@gmail.com">thefaithfulsheriffclips@gmail.com</a> and it comes down the same day. The stream, name and footage belong to The Faithful Sheriff, and he can switch all of this off at any time.</p>
