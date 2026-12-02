@@ -9,3 +9,4 @@
 .legal ul { padding-left: 22px; }
 .legal li { margin: 8px 0; }
 .legal b { color: var(--cloud); }
+.legal code { font-size: .85em; color: var(--teal); word-break: break-all; }
