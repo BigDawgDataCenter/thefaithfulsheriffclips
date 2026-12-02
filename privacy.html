@@ -32,7 +32,7 @@
   <h2>The short version</h2>
   <ul>
     <li>This website has no accounts, sign-ups, forms, ads, analytics or trackers. We don't collect personal information through it.</li>
-    <li>Our clip tool uploads videos to <b>our own</b> YouTube channel, TheFaithfulSheriffClips, and nowhere else. It never touches anyone else's Google or YouTube account.</li>
+    <li>Our clip tool posts videos to <b>our own</b> YouTube channel, TheFaithfulSheriffClips, and <b>our own</b> Instagram account, thefaithfulsheriffclips, and nowhere else. It never touches anyone else's Google, YouTube or Instagram account.</li>
     <li>To make clips, the tool reads the stream's public chat for a few minutes at a time and sends text (never video, audio or names) to an AI service. Details are below.</li>
     <li>Want a clip changed or taken down? Email us and it comes down the same day.</li>
   </ul>
@@ -48,7 +48,7 @@
   <p><b>Stored in your own browser only:</b> if you answer "Did you talk to God today?", your yes or not-yet for that day is remembered in your browser's local storage so the page doesn't ask twice. It is never sent to us or anyone else, and clearing your site data removes it.</p>
 
   <h2>The clip tool and YouTube</h2>
-  <p>The Faithful Sheriff Clips records The Faithful Sheriff's <b>public</b> Twitch stream while it is live and makes short clips for our own YouTube channel. It can also make clips from his <b>public past broadcasts</b> (Twitch VODs) that are still on his channel. Those are downloaded from Twitch in 10-minute pieces and go through exactly the same steps, filter and rules as a live recording. Clips are picked automatically. A child-safety filter checks every clip. Clips are then posted automatically on a schedule, without a person approving each one first. Our team looks over what was posted afterwards and removes anything that should not be up.</p>
+  <p>The Faithful Sheriff Clips records The Faithful Sheriff's <b>public</b> Twitch stream while it is live and makes short clips for our own YouTube channel and Instagram account. It can also make clips from his <b>public past broadcasts</b> (Twitch VODs) that are still on his channel. Those are downloaded from Twitch in 10-minute pieces and go through exactly the same steps, filter and rules as a live recording. Clips are picked automatically. A child-safety filter checks every clip. Clips are then posted automatically on a schedule, without a person approving each one first. Our team looks over what was posted afterwards and removes anything that should not be up.</p>
   <p><b>The exception is children.</b> If the filter picks up any sign of a child in a recording, including the streamer talking about his own family, nothing from that recording is posted automatically. It waits until a person approves it, or it is discarded as described below.</p>
   <p>The filter is automated and works by listening for words, so it can miss things. If a clip is up that should not be, email <a href="mailto:thefaithfulsheriffclips@gmail.com">thefaithfulsheriffclips@gmail.com</a> and it comes down the same day.</p>
   <ul>
@@ -56,6 +56,17 @@
     <li>It asks Google for exactly one permission, upload only (<code>https://www.googleapis.com/auth/youtube.upload</code>). It uploads videos to our own signed-in channel, TheFaithfulSheriffClips, and keeps a record of what we posted: the title and links.</li>
     <li>It cannot read the channel, comments or analytics. It never reads anyone's watch history, subscriptions, email or other Google data, and it never accesses any other channel or account.</li>
     <li>The only Google account connected to it is our own. We can disconnect it at any time from the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google security settings page</a>.</li>
+  </ul>
+
+  <h2>Instagram Reels</h2>
+  <p>Clips that are cleared to post may also be posted as Reels on our own Instagram account, <b>thefaithfulsheriffclips</b>. The same checks apply first: anything with a sign of a child, or that the tool could not hear clearly, waits for a person before it can post anywhere.</p>
+  <ul>
+    <li><b>How a clip gets to Instagram.</b> Instagram does not take a file sent from our computer. It downloads the video from a web address. So for each Reel, the clip (and its cover picture, if it has one) is uploaded under a random name to the releases area of our <b>public</b> GitHub repository, Instagram fetches it, and the file is then deleted from GitHub. We have not yet confirmed how quickly the old address stops working after that.</li>
+    <li><b>It is public, not hidden.</b> While the file is there, anyone can see it listed on that release page and download it, with no sign-in. A copy someone downloads in that time stays with them.</li>
+    <li><b>How long.</b> We expect a minute or two, but have not yet timed it on a real post. If Instagram is slow, the tool gives up after about 15 minutes and deletes the file. If something goes wrong, our computer removes any file older than 20 minutes, so a file is usually up no longer than about 30 minutes (about 80 minutes if that quick check is not running and only the hourly one is). If our computer is off, a separate clean-up job on GitHub removes it, which is designed to take no more than about 35 minutes, though GitHub does not promise to run it exactly on time.</li>
+    <li><b>If a file will not delete,</b> the tool raises an alarm and stops posting to Instagram until it is cleaned up.</li>
+    <li>The only Instagram account connected to the tool is our own, and we can disconnect it at any time in Instagram's settings.</li>
+    <li>Posting there is subject to the <a href="https://help.instagram.com/581066165581870" target="_blank" rel="noopener">Instagram Terms of Use</a> and the <a href="https://developers.facebook.com/terms/" target="_blank" rel="noopener">Meta Platform Terms</a>. Meta's handling of data is covered by the <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Meta Privacy Policy</a>, and files on GitHub by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
   </ul>
 
   <h2>Twitch chat</h2>
@@ -72,8 +83,9 @@
     <li><b>Stream recordings (live or from past broadcasts) and chat logs:</b> deleted as soon as each 10-minute piece is processed.</li>
     <li><b>Uncut clip originals, and held clips nobody approved:</b> deleted after 3 days.</li>
     <li><b>Finished clips and working logs on our computer:</b> deleted after 30 days.</li>
+    <li><b>The temporary Instagram file on GitHub:</b> deleted once Instagram has it, which we expect to take a minute or two (see Instagram Reels above for the worst cases).</li>
     <li><b>Previews of clips waiting for approval:</b> kept in a private GitHub repository that only our reviewer can see.</li>
-    <li><b>Kept:</b> the title and links of what we posted. Clips on YouTube stay up until we remove them there.</li>
+    <li><b>Kept:</b> the title and links of what we posted. Clips on YouTube and Instagram stay up until we remove them there.</li>
   </ul>
   <p>Our clips are family friendly. Moments where a child is heard, spoken to or in the room are left out, and we skip drama.</p>
 
