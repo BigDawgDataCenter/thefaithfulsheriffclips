@@ -1,7 +1,7 @@
 # Sweep temporary files. This file belongs in the clips repo at .github/workflows/sweep-temporary-files.yml.
 #
-# What it does: every 15 minutes, deletes every file on the ONE release tagged TAG (reels) that is older than
-# 20 minutes. It never lists or deletes a file on any other release, and it deletes no file in the repo itself.
+# What it does: deletes every file on the ONE release tagged TAG (reels) that is older than 20 minutes. It
+# never lists or deletes a file on any other release, and it deletes no file in the repo itself.
 # The only things it writes: the text of that one release, and (once a month) the file .sweeper/keepalive.txt.
 # A clip sits here only while Instagram fetches it (public_link.py in the clipper deletes it itself). This job
 # is the cleaner that does not depend on the streamer's machine: it uses this repo's own built-in token, so it
@@ -9,36 +9,57 @@
 #
 # If anything cannot be deleted, or cannot be listed, the run FAILS (red), and GitHub emails the repo's owner.
 #
+# Started per upload (12/3): GitHub's own timer below never fired once in this repo, so the streamer's machine
+# does not rely on it. Before it puts anything up, it sends this repo a "sweep-later" event and checks that
+# GitHub queued the run; with no run, nothing goes up. That run waits (wait_minutes, 30, at most 60), then
+# sweeps as below. Once queued it runs on GitHub's computers, so the file still goes if that machine is
+# switched off halfway through a post. Each such run has its own concurrency group, so none waits for another.
+#
 # So that it cannot die quietly (GM-pawpilot-079):
 #   - after every good run it writes "last-sweep: <time>" into the text of the release tagged TAG. The streamer's
-#     machine reads that line; when it is missing or over an hour old, its status feed goes red and it refuses
-#     to start an Instagram post. A run that cannot write the line fails red.
+#     machine reads that line; when the run it last started has not written it within 30 minutes of being due,
+#     its status feed goes red and it refuses to start an Instagram post. A run that cannot write the line
+#     fails red.
 #   - when the newest commit in this repo is over 30 days old it makes one small commit
 #     (.sweeper/keepalive.txt), because GitHub switches schedules off after 60 days without one.
 #
-# Limits, plainly: GitHub starts scheduled jobs late when it is busy (often some minutes, sometimes much more,
-# and now and then a run is skipped), and it switches schedules off in a public repo after 60 days without
-# a commit. So "35 minutes" (20 + 15) is the design, not a promise from GitHub. Never store anything on the
-# reels release that should be kept: this job deletes all of it.
+# Limits, plainly: GitHub can start a queued run late when it is busy, and its timer (kept below, every 15
+# minutes) may never fire at all, as in the Sheriff's repo. So "about 30 minutes after the upload" is the
+# design, not a promise from GitHub. Never store anything on the reels release that should be kept: this job
+# deletes all of it.
 name: Sweep temporary files
 
 on:
   schedule:
     - cron: '*/15 * * * *'
+  repository_dispatch:
+    types: [sweep-later]   # sent by the streamer's machine before each upload (public_link.start_cleaner)
   workflow_dispatch:
 
 permissions:
   contents: write   # deleting a release asset needs this, and nothing else is granted
 
-concurrency:
-  group: sweep-temporary-files
+concurrency:   # a per-upload run never waits behind (or cancels) another one
+  group: sweep-temporary-files-${{ github.event_name == 'repository_dispatch' && github.run_id || 'timer' }}
   cancel-in-progress: false
 
 jobs:
   sweep:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 75
     steps:
+      - name: Wait until the upload this run was started for is older than 20 minutes
+        if: github.event_name == 'repository_dispatch'
+        env:
+          WAIT_MINUTES: ${{ github.event.client_payload.wait_minutes }}
+        run: |
+          set -euo pipefail
+          w=$(printf '%s' "${WAIT_MINUTES:-30}" | tr -cd '0-9' | cut -c1-3)
+          w=${w:-30}
+          if [ "$w" -gt 60 ]; then w=60; fi
+          echo "Waiting $w minutes, then sweeping."
+          sleep $(( w * 60 ))
+
       - name: Delete release assets older than 20 minutes
         env:
           GH_TOKEN: ${{ github.token }}
