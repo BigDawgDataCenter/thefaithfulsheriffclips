@@ -6,6 +6,10 @@ window.SHERIFF = {
   // It wakes up by itself when the channel uses the name again. Nothing to edit either way.
   twitch: 'thefaithfulsheriff',
   twitchId: '506265929',
+  // How the page opens while that check is still on its way (it can take several seconds):
+  // 'awake' while his channel uses this name, 'asleep' while it does not. Only a head start: the check
+  // still decides, and the page switches over by itself if this line is out of date.
+  expect: 'asleep',
   // Clips channel on YouTube. Fill channelId (starts with UC) once the channel is public: the board then
   // falls back to the channel's uploads playlist whenever clips.json is empty.
   clipsYouTube: 'https://www.youtube.com/@TheFaithfulSheriffClips',
