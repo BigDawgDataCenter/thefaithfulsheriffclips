@@ -1,18 +1,11 @@
 // The one place to change channel facts. Walley's clipper writes clips.json; nothing here needs a rebuild.
 window.SHERIFF = {
-  // His Twitch channel. He renames it now and then, and Twitch does not forward an old name to the new one.
-  // The account number never changes, so the page checks which of the names in `aliases` belongs to
-  // `twitchId` right now and uses that for the player, the chat and every Twitch link.
-  // `twitch` is the name used when that check cannot run: keep it on his current name.
-  twitch: 'drwitnesserx',
+  // His Twitch channel under this name, and the account number behind it. The number never changes.
+  // The page checks that the name still belongs to the number. If the channel stops using this name,
+  // the site goes quiet by itself: no player, no chat, no Twitch or social links, only the clips.
+  // It wakes up by itself when the channel uses the name again. Nothing to edit either way.
+  twitch: 'thefaithfulsheriff',
   twitchId: '506265929',
-  // Every name the channel has had, current one first. `name` is how he writes it himself.
-  aliases: [
-    { twitch: 'drwitnesserx', name: 'Dr.Witnesser X' },
-    { twitch: 'thefaithfulsheriff', name: 'The Faithful Sheriff' }
-  ],
-  // The name this site is about. While the channel uses another one, the Stage says so in one line.
-  home: 'thefaithfulsheriff',
   // Clips channel on YouTube. Fill channelId (starts with UC) once the channel is public: the board then
   // falls back to the channel's uploads playlist whenever clips.json is empty.
   clipsYouTube: 'https://www.youtube.com/@TheFaithfulSheriffClips',
