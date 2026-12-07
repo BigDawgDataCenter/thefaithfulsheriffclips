@@ -3,14 +3,37 @@
 (function () {
   // Defaults keep the page working even if config.js fails to load.
   const C = Object.assign({
-    twitch: 'thefaithfulsheriff', clipsYouTube: 'https://www.youtube.com/@TheFaithfulSheriffClips', clipsChannelId: '',
-    playlists: [], schedule: { days: [1, 2, 3, 4, 5], hour: 15, minute: 0, tz: 'America/New_York' }, clipsFeed: 'clips.json'
+    twitch: 'drwitnesserx', twitchId: '', aliases: [], home: 'thefaithfulsheriff',
+    clipsYouTube: 'https://www.youtube.com/@TheFaithfulSheriffClips', clipsChannelId: '',
+    playlists: [], schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' }, clipsFeed: 'clips.json'
   }, window.SHERIFF || {});
   // Twitch embeds only run on https pages.
   if (location.protocol === 'http:' && location.hostname !== 'localhost' && !/^127\./.test(location.hostname)) { location.replace('https://' + location.host + location.pathname + location.search + location.hash); return; }
   const $ = s => document.querySelector(s);
   const host = location.hostname || 'localhost';
-  const twitchUrl = 'https://www.twitch.tv/' + C.twitch;
+
+  /* ---------- Which name his Twitch channel uses right now ----------
+     He renames the channel now and then, and Twitch does not forward an old name. The account number
+     stays the same, so ask decapi.me which known name still belongs to it. The name from config.js is
+     tried first, so on a normal day this is one small request. If the lookup cannot run, config.js wins. */
+  function currentTwitch() {
+    const names = [C.twitch].concat((C.aliases || []).map(a => a.twitch)).filter((n, i, all) => n && all.indexOf(n) === i);
+    if (!C.twitchId || names.length < 2) return Promise.resolve(C.twitch);
+    const owns = n => fetch('https://decapi.me/twitch/id/' + encodeURIComponent(n))
+      .then(r => r.ok ? r.text() : '').then(t => t.trim() === String(C.twitchId)).catch(() => false);
+    return names.reduce((found, n) => found.then(hit => hit || owns(n).then(ok => ok ? n : '')), Promise.resolve(''))
+      .then(n => n || C.twitch);
+  }
+  // Every Twitch link on the page follows the current name; data-twitch holds an optional sub-page.
+  function pointTwitchLinks() {
+    document.querySelectorAll('a[data-twitch]').forEach(a => {
+      a.href = 'https://www.twitch.tv/' + C.twitch + (a.dataset.twitch ? '/' + a.dataset.twitch : '');
+    });
+    const alias = (C.aliases || []).find(a => a.twitch === C.twitch), note = $('#alias-note');
+    if (!note) return;
+    note.hidden = !alias || C.twitch === C.home;
+    if (!note.hidden) note.textContent = 'Streaming as ' + alias.name + ' right now. Same streamer, same Twitch channel.';
+  }
 
   /* ---------- The Stage: Twitch player + chat (parent must be this site's own host) ---------- */
   function mountStage() {
@@ -48,7 +71,7 @@
     }).catch(() => {});
   }
 
-  /* ---------- Next stream countdown (Mon to Fri, 3 PM Eastern, shown in the viewer's own time) ---------- */
+  /* ---------- Next stream countdown (schedule from config.js, shown in the viewer's own time) ---------- */
   function zoneParts(d, tz) {
     const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
     const o = {}; f.formatToParts(d).forEach(p => { o[p.type] = p.value; });
@@ -75,7 +98,7 @@
     const ms = at - now;
     const local = at.toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' });
     $('#next-time').textContent = local + ' your time';
-    $('#when').textContent = 'Next live: ' + local + ' your time · Mon to Fri, 3 PM ET';
+    $('#when').textContent = 'Next live: ' + local + ' your time' + (C.schedule.label ? ' · ' + C.schedule.label : '');
     const cd = $('#countdown');
     if (document.body.classList.contains('is-live')) { cd.innerHTML = '<span class="now">He\'s live right now</span>'; return; }
     if (ms <= 0) { cd.innerHTML = '<span class="now">Any minute now</span>'; return; }
@@ -203,9 +226,16 @@
   /* ---------- Clips channel links follow config ---------- */
   document.querySelectorAll('[data-clips-yt], #yt-link').forEach(a => { a.href = C.clipsYouTube; });
 
-  mountStage();
-  liveStatus();
-  setInterval(liveStatus, 120000);
+  if (C.schedule.label) document.querySelectorAll('[data-sched]').forEach(el => { el.textContent = C.schedule.label; });
+
+  // The Stage and the live status wait for the name check, so they never load a dead channel.
+  currentTwitch().then(name => {
+    C.twitch = name;
+    pointTwitchLinks();
+    mountStage();
+    liveStatus();
+    setInterval(liveStatus, 120000);
+  });
   tick();
   setInterval(tick, 1000);
   loadClips();
