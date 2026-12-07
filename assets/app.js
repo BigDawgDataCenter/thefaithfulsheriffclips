@@ -3,7 +3,7 @@
 (function () {
   // Defaults keep the page working even if config.js fails to load.
   const C = Object.assign({
-    twitch: 'drwitnesserx', twitchId: '', aliases: [], home: 'thefaithfulsheriff',
+    twitch: 'thefaithfulsheriff', twitchId: '',
     clipsYouTube: 'https://www.youtube.com/@TheFaithfulSheriffClips', clipsChannelId: '',
     playlists: [], schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' }, clipsFeed: 'clips.json'
   }, window.SHERIFF || {});
@@ -11,28 +11,40 @@
   if (location.protocol === 'http:' && location.hostname !== 'localhost' && !/^127\./.test(location.hostname)) { location.replace('https://' + location.host + location.pathname + location.search + location.hash); return; }
   const $ = s => document.querySelector(s);
   const host = location.hostname || 'localhost';
+  let asleep = false; // true while his channel is not using this site's name
 
-  /* ---------- Which name his Twitch channel uses right now ----------
-     He renames the channel now and then, and Twitch does not forward an old name. The account number
-     stays the same, so ask decapi.me which known name still belongs to it. The name from config.js is
-     tried first, so on a normal day this is one small request. If the lookup cannot run, config.js wins. */
-  function currentTwitch() {
-    const names = [C.twitch].concat((C.aliases || []).map(a => a.twitch)).filter((n, i, all) => n && all.indexOf(n) === i);
-    if (!C.twitchId || names.length < 2) return Promise.resolve(C.twitch);
-    const owns = n => fetch('https://decapi.me/twitch/id/' + encodeURIComponent(n))
-      .then(r => r.ok ? r.text() : '').then(t => t.trim() === String(C.twitchId)).catch(() => false);
-    return names.reduce((found, n) => found.then(hit => hit || owns(n).then(ok => ok ? n : '')), Promise.resolve(''))
-      .then(n => n || C.twitch);
+  /* ---------- Is his channel still using this name? ----------
+     Twitch does not forward a name that is no longer in use, and a freed name can be taken by someone
+     else. The account number stays the same, so ask decapi.me whether the name in config.js still
+     belongs to it. If it does not, the site goes quiet: see sleep(). If the lookup cannot run,
+     config.js is trusted. */
+  function nameIsHis() {
+    if (!C.twitchId) return Promise.resolve(true);
+    return fetch('https://decapi.me/twitch/id/' + encodeURIComponent(C.twitch))
+      .then(r => r.status === 400 ? '' : r.ok ? r.text() : Promise.reject())
+      .then(t => t.trim() === String(C.twitchId))
+      .catch(() => true);
   }
-  // Every Twitch link on the page follows the current name; data-twitch holds an optional sub-page.
+  // Every Twitch link on the page is built from config.js; data-twitch holds an optional sub-page.
   function pointTwitchLinks() {
     document.querySelectorAll('a[data-twitch]').forEach(a => {
       a.href = 'https://www.twitch.tv/' + C.twitch + (a.dataset.twitch ? '/' + a.dataset.twitch : '');
     });
-    const alias = (C.aliases || []).find(a => a.twitch === C.twitch), note = $('#alias-note');
-    if (!note) return;
-    note.hidden = !alias || C.twitch === C.home;
-    if (!note.hidden) note.textContent = 'Streaming as ' + alias.name + ' right now. Same streamer, same Twitch channel.';
+  }
+  // The quiet state: the clips stay, everything that points at the channel or at his own accounts goes.
+  // No link may be left pointing at a name that is not his.
+  function sleep() {
+    asleep = true;
+    document.body.classList.add('is-asleep');
+    document.querySelectorAll('a[data-twitch]').forEach(a => { a.removeAttribute('href'); a.removeAttribute('target'); });
+    document.querySelectorAll('[data-awake]').forEach(el => { el.hidden = true; });
+    $('#pill .pill-label').textContent = 'Off air';
+    $('#lede').textContent = 'Big plays, good laughs and real talk about faith, cut fresh from The Faithful Sheriff\'s streams.';
+    $('#when').textContent = 'No streams under this name right now. The clips are still here.';
+    $('#posse-sub').textContent = 'Where these clips go.';
+    const yt = $('.t-yt small'); if (yt) yt.textContent = 'The clips channel';
+    const skip = $('.skip');
+    if (skip) { skip.href = '#board'; skip.textContent = 'Skip to the clips'; }
   }
 
   /* ---------- The Stage: Twitch player + chat (parent must be this site's own host) ---------- */
@@ -93,6 +105,7 @@
     return null;
   }
   function tick() {
+    if (asleep) return;
     const now = new Date(), at = nextStream(now);
     if (!at) return;
     const ms = at - now;
@@ -228,9 +241,10 @@
 
   if (C.schedule.label) document.querySelectorAll('[data-sched]').forEach(el => { el.textContent = C.schedule.label; });
 
-  // The Stage and the live status wait for the name check, so they never load a dead channel.
-  currentTwitch().then(name => {
-    C.twitch = name;
+  // The Twitch links, the Stage and the live status wait for the name check, so nothing ever points at
+  // a channel that is not his. The page's markup carries no Twitch address of its own.
+  nameIsHis().then(his => {
+    if (!his) { sleep(); return; }
     pointTwitchLinks();
     mountStage();
     liveStatus();
