@@ -8,6 +8,10 @@ Static site, no build. Host anywhere (GitHub Pages).
   the name, the site goes quiet by itself: the Stage, the countdown and every link to Twitch and to his own
   accounts disappear, and the clips stay. It wakes up by itself when the name is back. Nothing here names or
   links any other name he has streamed under.
+- The lookup can take several seconds, so the page does not wait for it. It opens the way `expect` in
+  `config.js` says (`'awake'` or `'asleep'`) and switches over by itself when the answer says otherwise. If the
+  lookup cannot run, the page stays as it opened. Set `expect` to match when the channel changes its name, so
+  visitors see the right page from the first second.
 - `clips.json`: the Wanted Board. `.github/workflows/refresh-wanted-board.yml` keeps it current every hour from
   the clips channel's public feed (new public Shorts in, taken-down ones out); entries can also be added by hand:
   `{"id": "<11-char YouTube id>", "title": "...", "game": "World of Warcraft", "date": "2026-11-25"}`.
