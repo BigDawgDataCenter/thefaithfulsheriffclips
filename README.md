@@ -24,3 +24,5 @@ Static site, no build. Host anywhere (GitHub Pages).
   (today `?v=20261208`). GitHub Pages lets browsers keep a file for 10 minutes, so without it a visitor can
   get the new page with the old stylesheet.
 - Rules: positive voice, kids filter, no drama. Never the Sheriff's avatars (peanut, cat sheriff).
+- No ministry lines anywhere (no gospel or mission taglines, no sermon or pastor links): only Bible quotes and
+  his own quotes, like the daily verse and "Did you talk to God today?".

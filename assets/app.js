@@ -37,7 +37,7 @@
   // No link may be left pointing at a name that is not his.
   const QUIET = [
     ['#pill .pill-label', 'Off air'],
-    ['#lede', 'Big plays, good laughs and real talk about faith, cut fresh from The Faithful Sheriff\'s streams.'],
+    ['#lede', 'Big plays, good laughs and good company, cut fresh from The Faithful Sheriff\'s streams.'],
     ['#when', 'No streams under this name right now. The clips are still here.'],
     ['#posse-sub', 'Where these clips go.'], ['.t-yt small', 'The clips channel'], ['.skip', 'Skip to the clips']
   ];

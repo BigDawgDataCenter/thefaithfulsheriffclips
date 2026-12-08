@@ -213,7 +213,6 @@ blockquote cite { display: block; margin-top: 12px; font: 700 16px 'Barlow Conde
 /* ---------- footer ---------- */
 .foot { text-align: center; padding: 60px 16px 70px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .foot-star { width: 46px; height: 46px; color: var(--sun); margin: 0 auto 14px; display: block; filter: drop-shadow(0 0 10px rgba(255, 216, 74, .5)); }
-.mission { font: italic 500 19px Barlow, serif; color: var(--cloud); max-width: 640px; margin: 0 auto 16px; }
 .foot p { max-width: 720px; margin: 8px auto; }
 .foot .small { font-size: 13px; opacity: .85; }
 .foot .legal-links a { display: inline-block; padding: 12px 8px; }
