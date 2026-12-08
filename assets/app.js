@@ -200,7 +200,13 @@
     if (f) { filter = f.dataset.f; renderBoard(); return; }
     const play = e.target.closest('[data-play]');
     if (play) {
+      const card = play.closest('.poster');
       play.outerHTML = '<div class="p-photo playing"><iframe title="Clip" allow="autoplay; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/' + play.dataset.play + '?autoplay=1&playsinline=1&rel=0"></iframe></div>';
+      // On a phone the poster now takes the whole row (style.css): bring the player into view.
+      if (card) {
+        card.classList.add('playing');
+        if (window.matchMedia && matchMedia('(max-width: 600px)').matches) card.querySelector('.p-photo').scrollIntoView({ block: 'center' });
+      }
       return;
     }
     const sh = e.target.closest('[data-share]');
