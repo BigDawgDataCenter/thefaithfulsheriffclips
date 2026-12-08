@@ -19,7 +19,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font: 400 17px/1.55 Barlow, system-ui, sans-serif;
@@ -37,19 +38,18 @@ h1, h2, .p-head, .q { font-family: Rye, Georgia, serif; font-weight: 400; letter
 /* ---------- top bar ---------- */
 .bar {
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 18px;
-  padding: 10px clamp(16px, 4vw, 40px);
+  padding: 4px clamp(16px, 4vw, 40px);
   background: rgba(4, 22, 26, .78); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; flex: none; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--text); text-decoration: none; flex: none; }
 .badge-ico { width: 34px; height: 34px; color: var(--sun); filter: drop-shadow(0 0 8px rgba(255, 216, 74, .55)); }
 .brand span { display: flex; flex-direction: column; line-height: 1.05; }
 .brand b { font: 800 18px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
 .brand small { font: 600 12px/1.2 'Barlow Condensed', sans-serif; color: var(--teal); text-transform: uppercase; letter-spacing: 4px; }
 .nav { flex: 1; display: flex; justify-content: space-evenly; gap: 4px; }
 .nav a { flex: 1; text-align: center; max-width: 220px; color: var(--muted); text-decoration: none; font: 600 16px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; padding: 8px 12px; border-radius: 10px; }
-.nav a:hover { color: var(--text); background: rgba(46, 230, 214, .08); }
-.pill { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font: 700 14px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+.pill { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font: 700 14px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: #5d7f80; }
 .is-live .pill { border-color: var(--live); background: rgba(255, 77, 109, .12); }
 .is-live .dot { background: var(--live); box-shadow: 0 0 0 0 rgba(255, 77, 109, .7); animation: pulse 1.6s infinite; }
@@ -90,11 +90,9 @@ h1 span { color: var(--sun); text-shadow: 0 0 34px rgba(255, 216, 74, .55), 0 4p
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; text-decoration: none; font: 700 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; border: 1px solid transparent; transition: transform .15s, box-shadow .15s, background .15s; cursor: pointer; }
 .btn svg { width: 22px; height: 22px; }
-.btn:hover { transform: translateY(-2px); }
 .btn-live { background: var(--twitch); color: #fff; box-shadow: 0 8px 30px rgba(145, 71, 255, .45); }
 .is-live .btn-live { background: linear-gradient(90deg, var(--twitch), #c03bff); }
 .btn-ghost { color: var(--text); border-color: var(--line); background: rgba(46, 230, 214, .06); }
-.btn-ghost:hover { border-color: var(--teal); box-shadow: 0 0 18px rgba(46, 230, 214, .25); }
 .btn-yt { background: #ff0033; color: #fff; }
 
 /* ---------- section heads ---------- */
@@ -131,7 +129,7 @@ h2 { margin: 0; font-size: clamp(32px, 5vw, 50px); color: var(--cloud); display:
 /* ---------- wanted board ---------- */
 .filters { max-width: 1240px; margin: 0 auto 18px; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: 700 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
-.chip.on, .chip:hover { color: var(--bg); background: var(--teal); border-color: var(--teal); }
+.chip.on { color: var(--bg); background: var(--teal); border-color: var(--teal); }
 .posters { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 26px; }
 .poster {
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
@@ -142,7 +140,6 @@ h2 { margin: 0; font-size: clamp(32px, 5vw, 50px); color: var(--cloud); display:
 }
 .poster::before, .poster::after { content: ''; position: absolute; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 8px var(--sun); }
 .poster::before { left: 8px; } .poster::after { right: 8px; }
-.poster:hover { transform: rotate(0) translateY(-4px) scale(1.02); }
 .p-head { font-size: 40px; line-height: 1; color: var(--sun); text-shadow: 0 0 16px rgba(255, 216, 74, .6); text-transform: uppercase; }
 .p-photo { position: relative; width: 100%; aspect-ratio: 9 / 12; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: #021012; padding: 0; cursor: pointer; display: grid; place-items: center; }
 .p-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05) contrast(1.05); }
@@ -150,14 +147,12 @@ h2 { margin: 0; font-size: clamp(32px, 5vw, 50px); color: var(--cloud); display:
 .p-photo > svg { width: 70%; color: rgba(46, 230, 214, .25); --star-hole: #021012; }
 .p-play { position: absolute; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(4, 22, 26, .7); border: 2px solid var(--sun); color: var(--sun); transition: transform .15s; }
 .p-play svg { width: 30px; height: 30px; margin-left: 4px; }
-.p-photo:hover .p-play { transform: scale(1.1); }
 .p-for { color: var(--teal); font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: 4px; text-transform: uppercase; margin-top: 4px; }
 .p-title { font: 800 21px/1.15 'Barlow Condensed', sans-serif; text-transform: uppercase; }
 .p-meta { color: var(--muted); font-size: 14px; }
 .p-reward { margin-top: 4px; padding: 3px 10px; border: 1px dashed rgba(255, 216, 74, .6); color: var(--sun); font: 700 14px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
 .p-acts { display: flex; gap: 8px; margin-top: 8px; }
 .p-acts a, .p-acts button { font: 700 14px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); background: transparent; text-decoration: none; cursor: pointer; }
-.p-acts a:hover, .p-acts button:hover { border-color: var(--teal); }
 .board-empty { max-width: 300px; margin: 0 auto; }
 .poster-empty b { font: 800 26px 'Barlow Condensed', sans-serif; text-transform: uppercase; }
 .poster-empty small { color: var(--muted); font-size: 15px; }
@@ -174,7 +169,7 @@ h2 { margin: 0; font-size: clamp(32px, 5vw, 50px); color: var(--cloud); display:
 }
 .q { margin: 0; font-size: clamp(28px, 4.6vw, 46px); color: var(--cloud); text-shadow: 0 0 30px rgba(255, 243, 196, .35); }
 .word-choice { display: flex; gap: 10px; justify-content: center; margin: 20px 0 6px; }
-.word-choice .chip { color: var(--text); font-size: 17px; padding: 10px 20px; }
+.word-choice .chip { color: var(--text); font-size: 17px; min-height: 44px; padding: 10px 20px; }
 .word-choice .chip.on { background: var(--sun); border-color: var(--sun); color: #1a1400; }
 .word-reply { min-height: 1.5em; margin: 6px 0 0; color: var(--sun-soft); }
 blockquote { margin: 18px auto 0; max-width: 640px; transition: opacity .4s, transform .4s; }
@@ -190,7 +185,6 @@ blockquote cite { display: block; margin-top: 12px; font: 700 16px 'Barlow Conde
 @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .tiles { grid-template-columns: 1fr; } .tile-wide { grid-column: auto; } }
 .tile { --c: var(--teal); display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: var(--radius); text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid var(--line); transition: transform .15s, border-color .15s, box-shadow .15s; }
-.tile:hover { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 0 24px color-mix(in srgb, var(--c) 35%, transparent); }
 .tile svg { flex: none; width: 34px; height: 34px; color: var(--c); }
 .tile span { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .tile b { font: 800 20px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .5px; }
@@ -199,12 +193,29 @@ blockquote cite { display: block; margin-top: 12px; font: 700 16px 'Barlow Conde
 .t-twitch { --c: #a970ff; } .t-yt { --c: #ff4b5c; } .t-tt { --c: #25f4ee; } .t-ig { --c: #ff6fb1; }
 .t-x { --c: #e6f6f5; } .t-dc { --c: #8c9eff; } .t-clips { --c: var(--sun); --star-hole: #0a2d33; } .t-tip { --c: #6dffb0; }
 
+/* ---------- hover and press ---------- */
+/* Lifts and glows need a mouse: on a touch screen a hover sticks after the tap. A press shows everywhere. */
+@media (hover: hover) {
+  .nav a:hover { color: var(--text); background: rgba(46, 230, 214, .08); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-ghost:hover { border-color: var(--teal); box-shadow: 0 0 18px rgba(46, 230, 214, .25); }
+  .chip:hover { color: var(--bg); background: var(--teal); border-color: var(--teal); }
+  .poster:hover { transform: rotate(0) translateY(-4px) scale(1.02); }
+  .p-photo:hover .p-play { transform: scale(1.1); }
+  .p-acts a:hover, .p-acts button:hover { border-color: var(--teal); }
+  .tile:hover { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 0 24px color-mix(in srgb, var(--c) 35%, transparent); }
+}
+.btn:active, .tile:active, .chip:active, .p-acts a:active, .p-acts button:active { transform: scale(.97); }
+.p-photo:active .p-play { transform: scale(.92); }
+.tile:active { border-color: var(--c); }
+.p-acts a:active, .p-acts button:active { border-color: var(--teal); }
+
 /* ---------- footer ---------- */
 .foot { text-align: center; padding: 60px 16px 70px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .foot-star { width: 46px; height: 46px; color: var(--sun); margin: 0 auto 14px; display: block; filter: drop-shadow(0 0 10px rgba(255, 216, 74, .5)); }
-.mission { font: italic 500 19px Barlow, serif; color: var(--cloud); max-width: 640px; margin: 0 auto 16px; }
 .foot p { max-width: 720px; margin: 8px auto; }
 .foot .small { font-size: 13px; opacity: .85; }
+.foot .legal-links a { display: inline-block; padding: 12px 8px; }
 /* The quiet state takes the address off these links: they read as plain words. */
 .foot a:not([href]) { color: inherit; text-decoration: none; }
 .pill:not([href]) { cursor: default; }
@@ -225,6 +236,33 @@ blockquote cite { display: block; margin-top: 12px; font: 700 16px 'Barlow Conde
   .posters { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
   .p-head { font-size: 30px; }
   .p-title { font-size: 18px; }
+}
+/* Phones: two posters side by side, so the whole board fits in a few thumb flicks. A poster that is
+   playing takes the full width, so the player stays big enough to watch (and above YouTube's 200 px floor). */
+@media (max-width: 600px) {
+  .posters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; grid-auto-flow: row dense; }
+  .poster { --tilt-s: calc(var(--tilt, 0deg) / 2); gap: 4px; padding: 13px 8px 10px; transform: rotate(var(--tilt-s));
+    box-shadow: 0 0 0 3px rgba(4, 22, 26, .9), 0 0 0 4px rgba(46, 230, 214, .35), 0 0 20px rgba(46, 230, 214, .18), 0 12px 28px rgba(0, 0, 0, .45); }
+  .poster::before, .poster::after { top: 6px; width: 7px; height: 7px; }
+  .poster::before { left: 6px; } .poster::after { right: 6px; }
+  .p-head { font-size: 23px; }
+  /* Shorts are upright: at 9:16 the thumbnail fills the frame with no black bars */
+  .p-photo { aspect-ratio: 9 / 16; margin-top: 2px; }
+  .p-play { width: 50px; height: 50px; }
+  .p-play svg { width: 24px; height: 24px; margin-left: 3px; }
+  .p-for { font-size: 12px; letter-spacing: 3px; margin-top: 2px; }
+  .p-title { font-size: 16px; line-height: 1.12; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .p-meta { font-size: 13px; line-height: 1.3; }
+  .p-reward { padding: 2px 6px; font-size: 12px; }
+  .p-acts { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .p-acts a, .p-acts button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; font-size: 14px; letter-spacing: .5px; }
+  .poster.playing { grid-column: 1 / -1; transform: none; }
+  .poster.playing .p-photo { width: min(100%, 330px); margin-inline: auto; }
+  .poster.playing .p-title { -webkit-line-clamp: unset; }
+  .yt-list { min-height: 220px; } /* the fallback uploads player: YouTube needs 200 x 200 */
+  .board-more .btn { flex: 1 1 100%; justify-content: center; }
+  /* Off air there is no Stage tucked under the hero, so the hero needs no room for it */
+  body.is-asleep .hero { padding-bottom: 64px; }
 }
 /* Phones: the name and the status pill share one row without running off the edge. */
 @media (max-width: 430px) {

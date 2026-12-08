@@ -37,7 +37,7 @@
   // No link may be left pointing at a name that is not his.
   const QUIET = [
     ['#pill .pill-label', 'Off air'],
-    ['#lede', 'Big plays, good laughs and real talk about faith, cut fresh from The Faithful Sheriff\'s streams.'],
+    ['#lede', 'Big plays, good laughs and good company, cut fresh from The Faithful Sheriff\'s streams.'],
     ['#when', 'No streams under this name right now. The clips are still here.'],
     ['#posse-sub', 'Where these clips go.'], ['.t-yt small', 'The clips channel'], ['.skip', 'Skip to the clips']
   ];
@@ -200,7 +200,13 @@
     if (f) { filter = f.dataset.f; renderBoard(); return; }
     const play = e.target.closest('[data-play]');
     if (play) {
+      const card = play.closest('.poster');
       play.outerHTML = '<div class="p-photo playing"><iframe title="Clip" allow="autoplay; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/' + play.dataset.play + '?autoplay=1&playsinline=1&rel=0"></iframe></div>';
+      // On a phone the poster now takes the whole row (style.css): bring the player into view.
+      if (card) {
+        card.classList.add('playing');
+        if (window.matchMedia && matchMedia('(max-width: 600px)').matches) card.querySelector('.p-photo').scrollIntoView({ block: 'center' });
+      }
       return;
     }
     const sh = e.target.closest('[data-share]');
