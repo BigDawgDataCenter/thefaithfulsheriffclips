@@ -1,5 +1,5 @@
 // The Faithful Sheriff Clips: live status, the Twitch stage, the next-stream countdown,
-// and the Wanted Board (clips.json kept current from the clips channel's public feed).
+// the Wanted Board (clips.json written by the clipper on Walley) and the Daily Word.
 (function () {
   // Defaults keep the page working even if config.js fails to load.
   const C = Object.assign({
@@ -217,6 +217,59 @@
     }
   });
 
+  /* ---------- Daily Word (King James Version, public domain) ---------- */
+  const VERSES = [
+    ['Trust in the LORD with all thine heart; and lean not unto thine own understanding.', 'Proverbs 3:5'],
+    ['I can do all things through Christ which strengtheneth me.', 'Philippians 4:13'],
+    ['This is the day which the LORD hath made; we will rejoice and be glad in it.', 'Psalm 118:24'],
+    ['Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.', 'Joshua 1:9'],
+    ['Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Matthew 11:28'],
+    ['The LORD is my shepherd; I shall not want.', 'Psalm 23:1'],
+    ['And let us not be weary in well doing: for in due season we shall reap, if we faint not.', 'Galatians 6:9'],
+    ['Let all your things be done with charity.', '1 Corinthians 16:14'],
+    ['Be ye kind one to another, tenderhearted, forgiving one another.', 'Ephesians 4:32'],
+    ['Thy word is a lamp unto my feet, and a light unto my path.', 'Psalm 119:105'],
+    ['Rejoice in the Lord alway: and again I say, Rejoice.', 'Philippians 4:4'],
+    ['Casting all your care upon him; for he careth for you.', '1 Peter 5:7'],
+    ['The LORD bless thee, and keep thee.', 'Numbers 6:24'],
+    ['Pray without ceasing. In every thing give thanks.', '1 Thessalonians 5:17-18'],
+    ['Ye are the light of the world. A city that is set on an hill cannot be hid.', 'Matthew 5:14'],
+    ['A merry heart doeth good like a medicine.', 'Proverbs 17:22'],
+    ['God is our refuge and strength, a very present help in trouble.', 'Psalm 46:1'],
+    ['Draw nigh to God, and he will draw nigh to you.', 'James 4:8'],
+    ['Thou wilt keep him in perfect peace, whose mind is stayed on thee.', 'Isaiah 26:3'],
+    ['And now abideth faith, hope, charity, these three; but the greatest of these is charity.', '1 Corinthians 13:13'],
+    ['They that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles.', 'Isaiah 40:31'],
+    ['Let your light so shine before men, that they may see your good works.', 'Matthew 5:16'],
+    ['Delight thyself also in the LORD; and he shall give thee the desires of thine heart.', 'Psalm 37:4'],
+    ['For God so loved the world, that he gave his only begotten Son.', 'John 3:16'],
+    ['Be still, and know that I am God.', 'Psalm 46:10'],
+    ['Whatsoever ye do, do it heartily, as to the Lord.', 'Colossians 3:23'],
+    ['Peace I leave with you, my peace I give unto you.', 'John 14:27'],
+    ['O give thanks unto the LORD; for he is good: for his mercy endureth for ever.', 'Psalm 136:1'],
+    ['Love worketh no ill to his neighbour.', 'Romans 13:10'],
+    ['The joy of the LORD is your strength.', 'Nehemiah 8:10'],
+    ['Seek ye first the kingdom of God, and his righteousness.', 'Matthew 6:33']
+  ];
+  function dailyWord() {
+    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    const [text, ref] = VERSES[day % VERSES.length];
+    $('#verse p').textContent = '“' + text + '”';
+    $('#verse cite').textContent = ref + ' (KJV)';
+    const key = 'tfs-talked-' + day;
+    const answer = a => {
+      $('#word-reply').textContent = a === 'yes' ? 'Love that. Here\'s one more for the road.' : 'Never too late. Here\'s a good place to start.';
+      document.querySelectorAll('#word-choice .chip').forEach(b => b.classList.toggle('on', b.dataset.a === a));
+      $('.word-card').classList.add('answered');
+    };
+    try { const saved = localStorage.getItem(key); if (saved) answer(saved); } catch (e) {}
+    $('#word-choice').addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      answer(b.dataset.a);
+      try { localStorage.setItem(key, b.dataset.a); } catch (e) {}
+    });
+  }
+
   /* ---------- Clips channel links follow config ---------- */
   document.querySelectorAll('[data-clips-yt], #yt-link').forEach(a => { a.href = C.clipsYouTube; });
 
@@ -231,4 +284,5 @@
   });
   setInterval(tick, 1000);
   loadClips();
+  dailyWord();
 })();
