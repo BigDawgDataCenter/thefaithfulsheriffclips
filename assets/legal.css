@@ -10,3 +10,5 @@
 .legal li { margin: 8px 0; }
 .legal b { color: var(--cloud); }
 .legal code { font-size: .85em; color: var(--teal); word-break: break-all; }
+.legal a { padding: 12px 0; line-height: 1.6; }
+.legal-page .pill { min-height: 44px; }

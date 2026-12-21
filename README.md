@@ -19,9 +19,10 @@ Static site, no build. Host anywhere (GitHub Pages).
 - Twitch player and chat use the page's own hostname as `parent`, so any domain works with no edit.
 - Live status: decapi.me (public). Daily verse: KJV (public domain), rotates daily.
 - Phones: under 600px wide the Wanted Board shows two posters a row. A clip that is playing takes the whole
-  row, so YouTube's player stays bigger than the 200 by 200 it requires.
-- After changing any file in `assets/`, bump `?v=` on its links in index.html, privacy.html and terms.html
-  (today `?v=20261208`). GitHub Pages lets browsers keep a file for 10 minutes, so without it a visitor can
+  row, so YouTube's player stays bigger than the 200 by 200 it requires. Under 720px the section links sit
+  on a second header row so a thumb can reach Clips, Daily Word and Follow.
+- After changing any file in `assets/`, bump `?v=` on its links in index.html, privacy.html, terms.html and
+  404.html (today `?v=20261221a`). GitHub Pages lets browsers keep a file for 10 minutes, so without it a visitor can
   get the new page with the old stylesheet.
 - Rules: positive voice, kids filter, no drama. Never the Sheriff's avatars (peanut, cat sheriff).
 - No ministry lines anywhere (no gospel or mission taglines, no sermon or pastor links): only Bible quotes and
