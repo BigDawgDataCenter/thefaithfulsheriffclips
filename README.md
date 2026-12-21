@@ -24,6 +24,8 @@ Static site, no build. Host anywhere (GitHub Pages).
 - After changing any file in `assets/`, bump `?v=` on its links in index.html, privacy.html, terms.html and
   404.html (today `?v=20261221a`). GitHub Pages lets browsers keep a file for 10 minutes, so without it a visitor can
   get the new page with the old stylesheet.
+- `og-image.jpg` (the picture on a shared link) is `tools/share-card.html` at 1200 x 630. The page's description says
+  nothing about when he streams, so it stays true while the site is asleep.
 - Rules: positive voice, kids filter, no drama. Never the Sheriff's avatars (peanut, cat sheriff).
 - No ministry lines anywhere (no gospel or mission taglines, no sermon or pastor links): only Bible quotes and
   his own quotes, like the daily verse and "Did you talk to God today?".

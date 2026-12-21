@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- The picture that shows when the site's link is shared: og-image.jpg is this page at 1200 x 630.
+     To redo it, open this file in a browser window of that size and save a screenshot over og-image.jpg. -->
+<html lang="en"><head><meta charset="utf-8"><title>Share card</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  body { width: 1200px; height: 630px; overflow: hidden; }
+  .hero { width: 1200px; height: 630px; min-height: 0; padding: 0 0 46px; }
+  .rays, .clouds { animation: none; }
+  .hero-in { max-width: none; }
+  .badge { width: 138px; height: 138px; color: var(--sun); margin: 0 0 -4px; filter: drop-shadow(0 0 26px rgba(255, 216, 74, .55)); }
+  .hero h1 { font-size: 118px; line-height: .98; margin: 0; white-space: nowrap; }
+  .kicker { font-size: 34px; letter-spacing: 12px; margin: 26px 0 0; padding-left: 12px; }
+  .plank { position: absolute; inset: auto 0 0; height: 46px; border-top: 10px solid var(--wood-edge);
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .35) 0 2px, transparent 2px 120px), linear-gradient(180deg, var(--wood-2), var(--wood)); }
+</style></head>
+<body><section class="hero"><div class="rays"></div><div class="clouds"></div>
+<div class="hero-in">
+  <svg class="badge" viewBox="0 0 100 86"><path d="M50 4l10.6 26.4 28.2 2-21.7 18.1 6.9 27.5L50 62.9 26 78l6.9-27.5L11.2 32.4l28.2-2z" fill="currentColor"/><g fill="currentColor"><circle cx="50" cy="4" r="4"/><circle cx="88.8" cy="32.4" r="4"/><circle cx="74" cy="78" r="4"/><circle cx="26" cy="78" r="4"/><circle cx="11.2" cy="32.4" r="4"/></g><circle cx="50" cy="44" r="15" fill="#04161a"/><path d="M47.5 33h5v8.5H61v5h-8.5V56h-5v-9.5H39v-5h8.5z" fill="currentColor"/></svg>
+  <h1>The Faithful<br><span>Sheriff</span></h1>
+  <p class="kicker">Clips from the frontier</p>
+</div><div class="plank"></div></section></body></html>
