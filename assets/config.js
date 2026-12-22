@@ -24,5 +24,13 @@ window.SHERIFF = {
   // Days he may well take off, every year, as month-day in the schedule's time zone. When the next stream
   // lands on one, the page says "if he streams on ..." instead of promising it.
   maybeDays: { '12-25': 'Christmas Day', '01-01': 'New Year\'s Day' },
+  // Every year between these two days (month-day, the visitor's own calendar, both included) the Wanted Board
+  // has snow on its beam and a wreath made from a lariat. Empty = never.
+  winterBoard: ['12-08', '01-02'],
+  // Days with a verse of their own instead of the daily one, as month-day.
+  verseOn: {
+    '12-24': ['The people that walked in darkness have seen a great light.', 'Isaiah 9:2'],
+    '12-25': ['For unto us a child is born, unto us a son is given.', 'Isaiah 9:6']
+  },
   clipsFeed: 'clips.json'
 };

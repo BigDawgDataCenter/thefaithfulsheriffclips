@@ -5,7 +5,7 @@
   const C = Object.assign({
     twitch: 'thefaithfulsheriff', twitchId: '', expect: 'awake',
     clipsYouTube: 'https://www.youtube.com/@TheFaithfulSheriffClips', clipsChannelId: '',
-    playlists: [], schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' }, maybeDays: {}, clipsFeed: 'clips.json'
+    playlists: [], schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' }, maybeDays: {}, winterBoard: [], verseOn: {}, clipsFeed: 'clips.json'
   }, window.SHERIFF || {});
   // Twitch embeds only run on https pages.
   if (location.protocol === 'http:' && location.hostname !== 'localhost' && !/^127\./.test(location.hostname)) { location.replace('https://' + location.host + location.pathname + location.search + location.hash); return; }
@@ -13,6 +13,7 @@
   const host = location.hostname || 'localhost';
   let asleep = false; // true while his channel is not using this site's name
   let liveTimer = 0; // the live status repeat, stopped while the page sleeps
+  const now = new Date(), today = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'); // month-day, the visitor's calendar
 
   /* ---------- Is his channel still using this name? ----------
      Twitch does not forward a name that is no longer in use, and a freed name can be taken by someone
@@ -256,7 +257,7 @@
   ];
   function dailyWord() {
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-    const [text, ref] = VERSES[day % VERSES.length];
+    const [text, ref] = C.verseOn[today] || VERSES[day % VERSES.length];
     $('#verse p').textContent = '“' + text + '”';
     $('#verse cite').textContent = ref + ' (KJV)';
     const key = 'tfs-talked-' + day;
@@ -272,6 +273,10 @@
       try { localStorage.setItem(key, b.dataset.a); } catch (e) {}
     });
   }
+
+  /* ---------- Winter on the Wanted Board: snow on the beam and a lariat wreath, by the dates in config.js ---------- */
+  const [from, to] = C.winterBoard;
+  if (from && to && (from <= to ? today >= from && today <= to : today >= from || today <= to)) $('#board').classList.add('winter');
 
   /* ---------- Clips channel links follow config ---------- */
   document.querySelectorAll('[data-clips-yt], #yt-link').forEach(a => { a.href = C.clipsYouTube; });

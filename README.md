@@ -22,8 +22,11 @@ Static site, no build. Host anywhere (GitHub Pages).
   row, so YouTube's player stays bigger than the 200 by 200 it requires. Under 720px the section links sit
   on a second header row so a thumb can reach Clips, Daily Word and Follow.
 - After changing any file in `assets/`, bump `?v=` on its links in index.html, privacy.html, terms.html and
-  404.html (today `?v=20261221a`). GitHub Pages lets browsers keep a file for 10 minutes, so without it a visitor can
+  404.html (today `?v=20261222a`). GitHub Pages lets browsers keep a file for 10 minutes, so without it a visitor can
   get the new page with the old stylesheet.
+- Winter: from December 8 to January 2 the Wanted Board has snow on its beam (`beam-snow.svg`) and a wreath made from
+  a lariat (`lariat-wreath.svg`), and Christmas Eve and Christmas Day have a verse of their own. All of it comes and goes
+  by the dates in `config.js` (`winterBoard`, `verseOn`), every year. To take it down early, empty the list and bump `?v=`.
 - `og-image.jpg` (the picture on a shared link) is `tools/share-card.html` at 1200 x 630. The page's description says
   nothing about when he streams, so it stays true while the site is asleep.
 - Rules: positive voice, kids filter, no drama. Never the Sheriff's avatars (peanut, cat sheriff).
