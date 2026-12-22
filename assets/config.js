@@ -21,5 +21,8 @@ window.SHERIFF = {
   // Stream schedule from his own profiles (December 2026): Monday to Friday, 9 AM Eastern.
   // `label` is the wording shown on the page; change it together with the hour.
   schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' },
+  // Days he may well take off, every year, as month-day in the schedule's time zone. When the next stream
+  // lands on one, the page says "if he streams on ..." instead of promising it.
+  maybeDays: { '12-25': 'Christmas Day', '01-01': 'New Year\'s Day' },
   clipsFeed: 'clips.json'
 };

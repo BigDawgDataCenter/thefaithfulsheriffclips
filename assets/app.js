@@ -5,7 +5,7 @@
   const C = Object.assign({
     twitch: 'thefaithfulsheriff', twitchId: '', expect: 'awake',
     clipsYouTube: 'https://www.youtube.com/@TheFaithfulSheriffClips', clipsChannelId: '',
-    playlists: [], schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' }, clipsFeed: 'clips.json'
+    playlists: [], schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' }, maybeDays: {}, clipsFeed: 'clips.json'
   }, window.SHERIFF || {});
   // Twitch embeds only run on https pages.
   if (location.protocol === 'http:' && location.hostname !== 'localhost' && !/^127\./.test(location.hostname)) { location.replace('https://' + location.host + location.pathname + location.search + location.hash); return; }
@@ -138,11 +138,14 @@
     if (!at) return;
     const ms = at - now;
     const local = at.toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' });
-    $('#next-time').textContent = local + ' your time';
-    $('#when').textContent = 'Next live: ' + local + ' your time' + (C.schedule.label ? ' · ' + C.schedule.label : '');
+    const live = document.body.classList.contains('is-live');
+    const day = zoneParts(at, C.schedule.tz), holiday = C.maybeDays[day.month + '-' + day.day];
+    const maybe = holiday && !live ? ', if he streams on ' + holiday : '';
+    $('#next-time').textContent = local + ' your time' + maybe;
+    $('#when').textContent = 'Next live: ' + local + ' your time' + maybe + (C.schedule.label ? ' · ' + C.schedule.label : '');
     const cd = $('#countdown');
-    if (document.body.classList.contains('is-live')) { cd.innerHTML = '<span class="now">He\'s live right now</span>'; return; }
-    if (ms <= 0) { cd.innerHTML = '<span class="now">Any minute now</span>'; return; }
+    if (live) { cd.innerHTML = '<span class="now">He\'s live right now</span>'; return; }
+    if (ms <= 0) { cd.innerHTML = '<span class="now">' + (maybe ? 'Maybe today' : 'Any minute now') + '</span>'; return; }
     const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60, sec = Math.floor(ms / 1000) % 60;
     const cell = (v, l) => '<span><b>' + String(v).padStart(2, '0') + '</b><small>' + l + '</small></span>';
     cd.innerHTML = (d ? cell(d, 'days') : '') + cell(h, 'hrs') + cell(m, 'min') + cell(sec, 'sec');
