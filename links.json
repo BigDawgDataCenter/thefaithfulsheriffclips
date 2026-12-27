@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T05:20:34+00:00",
+ "updated": "2026-12-27T07:00:25+00:00",
  "clips": [
   {
    "yt": "0etom2uzmhQ",
@@ -9,9 +9,9 @@
     "ig": "https://www.instagram.com/reel/Dhb4KKohN5N/",
     "fb": "https://www.facebook.com/reel/4732738130288144/"
    },
-   "waiting": {
-    "th": "2026-12-27T07:00:12+00:00"
-   }
+   "missed": [
+    "th"
+   ]
   },
   {
    "yt": "40OzCnX8yCE",
