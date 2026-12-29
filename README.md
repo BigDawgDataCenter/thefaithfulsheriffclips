@@ -13,7 +13,8 @@ Static site, no build. Host anywhere (GitHub Pages).
   lookup cannot run, the page stays as it opened. Set `expect` to match when the channel changes its name, so
   visitors see the right page from the first second.
 - `clips.json`: the Wanted Board. `.github/workflows/refresh-wanted-board.yml` keeps it current every hour from
-  the clips channel's public feed (new public Shorts in, taken-down ones out); entries can also be added by hand:
+  the clips channel's public feed (new uploads in, changed titles copied, taken-down ones out). Entries can also be
+  added by hand, and one that names a `game` keeps the title you typed:
   `{"id": "<11-char YouTube id>", "title": "...", "game": "World of Warcraft", "date": "2026-11-25"}`.
   Newest 12 show. Empty file + `clipsChannelId` set = shows the channel's uploads playlist instead.
 - Twitch player and chat use the page's own hostname as `parent`, so any domain works with no edit.
