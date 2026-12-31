@@ -19,8 +19,7 @@ on:
     - cron: '20 * * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: wanted-board
@@ -29,8 +28,10 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Read the channel feed and update clips.json
         run: |
           python3 - <<'EOF'
